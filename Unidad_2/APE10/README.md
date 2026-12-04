@@ -1,7 +1,5 @@
 # Análisis y generación computacional de distribuciones de probabilidad
 
-Práctica 10 de **Simulación** (Universidad Nacional de Loja, FEIRNNR, Computación, 5.º ciclo). Unidad 2: generación de números pseudoaleatorios y de variables aleatorias.
-
 Genera **10 000 muestras de nueve distribuciones** con semilla fija, calcula sus medidas estadísticas, las compara con los valores teóricos y las grafica:
 
 ```
@@ -40,8 +38,8 @@ El proyecto sigue las actividades de la guía de la práctica:
 ### Obtener el proyecto
 
 ```bash
-git clone https://github.com/R0yalCode/ape-10-codigo.git
-cd ape-10-codigo/Simulacion_DistribucionesDeProbabilidad
+git clone https://github.com/Anthony-YP/Simulacion.git
+cd Simulacion/Unidad_2/APE10/Simulacion_DistribucionesDeProbabilidad
 ```
 
 ### Python
@@ -223,13 +221,6 @@ Lectura de los resultados:
 - **Aceptación-rechazo:** cada tasa experimental queda cerca de su 1/M; solo el caso con M = 2 queda cerca del 50 %.
 - **Tamaño de muestra:** al pasar de n = 100 a n = 100 000 el error promedio de la media baja de 3.07 % a 0.12 %, como predice la ley de los grandes números.
 
-### Notas de implementación
-
-- **Reproducibilidad:** cada distribución usa `default_rng([semilla, índice])`. La misma semilla reproduce los mismos valores, y generar una sola distribución da el mismo resultado que generarlas todas.
-- **Aceptación-rechazo por lotes:** los candidatos se procesan en lotes de NumPy, pero los contadores son los del algoritmo uno a uno: los candidatos sobrantes después de la n-ésima aceptación no se cuentan.
-- **Triangular:** con a = 1, c = 4, b = 9 la fórmula (a² + b² + c² − ab − ac − bc)/18 da **49/18 ≈ 2.722222**, valor que también da `scipy.stats.triang`.
-- **Johnson SU:** SciPy recibe los parámetros en el orden `johnsonsu(a, b, loc, scale)`. Es la familia no acotada, distinta de SB (acotada) y SL (lognormal).
-- **VS Code instalado como Flatpak:** su terminal integrada usa el Python del sandbox (prompt `sh-5.3$`), sin las dependencias ni Tkinter. Antes de activar el entorno, ejecute `flatpak-spawn --host --env=TERM=xterm-256color bash` o use la terminal del sistema.
 
 ### Capturas
 
@@ -245,7 +236,6 @@ Lectura de los resultados:
 |---|---|---|
 | ![Poisson](Simulacion_DistribucionesDeProbabilidad/outputs/graphs/poisson.png) | ![Johnson SU](Simulacion_DistribucionesDeProbabilidad/outputs/graphs/johnson_su.png) | ![Normal](Simulacion_DistribucionesDeProbabilidad/outputs/graphs/normal.png) |
 
-El análisis completo está en el informe de la práctica, en la carpeta `Informe/`.
 
 ### Autores
 
